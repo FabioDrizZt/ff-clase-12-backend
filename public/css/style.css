@@ -1,0 +1,282 @@
+/* ============ Variables y Reset ============ */
+:root {
+  --bg: #0b0f14; /* fondo oscuro */
+  --surface: #121820; /* paneles */
+  --surface-2: #0f141a;
+  --text: #e6edf3; /* texto principal */
+  --muted: #9aa7b2; /* texto secundario */
+  --accent: #2ecc71; /* verde portal Rick & Morty */
+  --accent-2: #39d353; /* variante */
+  --border: #1f2a35;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius-sm: 10px;
+  --radius-lg: 16px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --max-content: 1200px;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  --h1: clamp(1.6rem, 2vw + 1rem, 2.4rem);
+  --h3: clamp(1.05rem, 0.8vw + 0.8rem, 1.25rem);
+  --p: 0.95rem;
+}
+
+/* Reset básico y accesibilidad */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* ============ Layout Global ============ */
+body {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+main,
+.container {
+  width: 100%;
+}
+
+/* Puedes envolver el contenido central con un <main> si quieres */
+.page {
+  width: min(100% - 2rem, var(--max-content));
+  margin-inline: auto;
+}
+
+/* Header y Footer incluidos via EJS */
+header,
+.site-header {
+  background: linear-gradient(180deg, var(--surface), var(--surface-2));
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+header .inner,
+.site-header .inner {
+  width: min(100% - 2rem, var(--max-content));
+  margin: 0 auto;
+  padding: var(--space-3) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Si tu include(header.html) tiene un nav, aplica esto */
+.site-header nav {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.site-header a {
+  color: var(--text);
+  opacity: 0.9;
+}
+.site-header a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+footer,
+.site-footer {
+  margin-top: auto;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+}
+.site-footer .inner {
+  width: min(100% - 2rem, var(--max-content));
+  margin: 0 auto;
+  padding: var(--space-3) 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ============ Títulos ============ */
+h1 {
+  width: min(100% - 2rem, var(--max-content));
+  margin: var(--space-4) auto var(--space-3);
+  font-size: var(--h1);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Pequeño acento visual tipo “portal” */
+h1::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--accent-2),
+    var(--accent)
+  );
+  box-shadow: 0 0 18px 4px rgba(57, 211, 83, 0.5);
+}
+
+/* ============ Grid de tarjetas ============ */
+.container {
+  width: min(100% - 2rem, var(--max-content));
+  margin: 0 auto var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  /* Grid fluida: mínimo 220px por tarjeta */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  align-items: start;
+}
+
+/* Tarjeta del personaje */
+.character-card {
+  background: linear-gradient(180deg, #121820, #0e151c 60%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* Hover: ligero “lift” */
+.character-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  border-color: rgba(57, 211, 83, 0.35);
+}
+
+/* Imagen con aspect-ratio estable */
+.character-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1; /* cuadrada */
+  object-fit: cover;
+  background: radial-gradient(120px 80px at 30% 30%, #0b1a12, transparent 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Contenido textual */
+.character-card h3 {
+  font-size: var(--h3);
+  margin: var(--space-3) var(--space-3) var(--space-2);
+  font-weight: 600;
+}
+
+.character-card p {
+  margin: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--p);
+}
+
+/* Espaciado inferior del último párrafo */
+.character-card p:last-child {
+  margin-bottom: var(--space-3);
+}
+
+/* ============ Badges de estado ============ */
+/* Puedes envolver status en un span si lo deseas; aquí aplicamos estilos por texto */
+.character-card p:nth-of-type(1) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Indicador semafórico basado en contenido */
+.character-card p:nth-of-type(1)::before {
+  content: '';
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.25) inset;
+  background: var(--muted);
+}
+
+/* Colores por estado (si tu backend imprime “Alive”, “Dead”, “unknown”) */
+.character-card p:nth-of-type(1):has(:where(.alive, .Alive))::before {
+  background: #1fd16a;
+}
+.character-card p:nth-of-type(1):has(:where(.dead, .Dead))::before {
+  background: #ff6b6b;
+}
+.character-card p:nth-of-type(1):has(:where(.unknown, .Unknown))::before {
+  background: #c6cdd5;
+}
+
+/* Alternativa sin span: por texto plano usando attribute selector (requires data-status) */
+/* .character-card [data-status="Alive"]::before { background: #1fd16a; } */
+/* .character-card [data-status="Dead"]::before { background: #ff6b6b; } */
+/* .character-card [data-status="unknown"]::before { background: #c6cdd5; } */
+
+/* ============ Responsivo ============ */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    margin-top: var(--space-3);
+  }
+  .container {
+    gap: var(--space-2);
+  }
+  .character-card h3 {
+    margin: var(--space-2) var(--space-2);
+  }
+  .character-card p {
+    margin: 0 var(--space-2);
+  }
+}
+
+/* ============ Modo alto contraste opcional ============ */
+@media (prefers-contrast: more) {
+  :root {
+    --border: #2c3e50;
+    --accent: #00ff7f;
+  }
+  .character-card {
+    border-color: var(--border);
+  }
+}
+
+/* ============ Animaciones suaves ============ */
+/* Placeholder/skeleton si la imagen tarda en cargar (se ve igual porque sin JS no detectamos) */
+.character-card img {
+  animation: subtleFade 220ms ease-in;
+}
